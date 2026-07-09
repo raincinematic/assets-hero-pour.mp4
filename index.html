@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mimosa Festival Memphis — Labor Day Weekend | Sept 4–7, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF8F0;
+  --champagne:#F7EDDC;
+  --blush:#FBE3CC;
+  --espresso:#3D2A1A;
+  --cocoa:#6B4E35;
+  --orange:#E8730C;
+  --coral:#F2955A;
+  --gold:#C98A2D;
+  --gold-soft:rgba(201,138,45,.28);
+  --line:rgba(107,78,53,.16);
+  --display:'Cormorant Garamond', Georgia, serif;
+  --body:'Outfit', -apple-system, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);
+  color:var(--espresso);
+  font-family:var(--body);
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::selection{background:var(--orange);color:var(--cream);}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px clamp(20px,5vw,60px);
+  transition:all .4s ease;
+}
+nav.scrolled{background:rgba(253,248,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+.nav-logo{
+  font-family:var(--display);font-size:1.15rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--espresso);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--orange);}
+.nav-links{display:flex;gap:34px;align-items:center;list-style:none;}
+.nav-links a{
+  color:var(--cocoa);text-decoration:none;font-size:.72rem;
+  letter-spacing:.24em;text-transform:uppercase;font-weight:500;
+  transition:color .3s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--orange);}
+.nav-cta{
+  border:1px solid var(--orange);padding:10px 22px;color:var(--orange)!important;
+  transition:all .3s!important;border-radius:2px;
+}
+.nav-cta:hover{background:var(--orange);color:var(--cream)!important;}
+@media(max-width:820px){.nav-links li:not(:last-child){display:none;}}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:130px 24px 100px;overflow:hidden;
+}
+/* Hero image — the golden bridge */
+.hero-video{
+  position:absolute;inset:0;z-index:0;
+  width:100%;height:100%;object-fit:cover;object-position:center 30%;
+}
+/* Warm wash over the photo: keeps headline readable, lets the arches glow through */
+.hero-atmo{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 46%, rgba(253,248,240,.62), transparent 78%),
+    linear-gradient(to bottom, rgba(253,248,240,.75) 0%, rgba(251,238,220,.35) 38%, rgba(249,223,192,.25) 72%, rgba(253,248,240,.92) 100%);
+}
+.hero-sun{
+  position:absolute;left:50%;bottom:-14vh;transform:translateX(-50%);z-index:1;
+  width:56vh;height:56vh;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,214,150,.5) 0%, rgba(242,149,90,.2) 46%, transparent 72%);
+  filter:blur(4px);
+  animation:sunPulse 9s ease-in-out infinite;
+}
+@keyframes sunPulse{0%,100%{opacity:.75;}50%{opacity:1;}}
+.hero-shimmer{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+.hero-inner{position:relative;z-index:2;max-width:1000px;}
+.hero-eyebrow{
+  font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--orange);font-weight:600;margin-bottom:28px;
+  opacity:0;animation:riseIn 1.1s ease .2s forwards;
+}
+.hero h1{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(3.4rem,11vw,8.6rem);
+  line-height:.95;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--espresso);
+  opacity:0;animation:riseIn 1.2s ease .45s forwards;
+}
+.hero h1 .thin{font-weight:400;display:block;font-size:.42em;letter-spacing:.42em;margin-top:14px;color:var(--cocoa);}
+.hero-script{
+  font-family:var(--display);font-style:italic;font-weight:500;
+  font-size:clamp(1.25rem,3vw,1.9rem);color:var(--orange);
+  margin:30px 0 14px;
+  opacity:0;animation:riseIn 1.2s ease .75s forwards;
+}
+.hero-date{
+  font-size:.85rem;letter-spacing:.34em;text-transform:uppercase;color:var(--cocoa);
+  opacity:0;animation:riseIn 1.2s ease .95s forwards;
+}
+.hero-date strong{color:var(--espresso);font-weight:600;}
+.hero-ctas{
+  display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:44px;
+  opacity:0;animation:riseIn 1.2s ease 1.15s forwards;
+}
+.btn{
+  display:inline-block;padding:16px 42px;font-size:.74rem;font-weight:600;
+  letter-spacing:.28em;text-transform:uppercase;text-decoration:none;
+  transition:all .35s ease;font-family:var(--body);cursor:pointer;border-radius:2px;
+}
+.btn-solid{background:var(--orange);color:var(--cream);border:1px solid var(--orange);}
+.btn-solid:hover{background:var(--espresso);border-color:var(--espresso);transform:translateY(-2px);box-shadow:0 14px 34px rgba(61,42,26,.22);}
+.btn-ghost{border:1px solid var(--cocoa);color:var(--espresso);background:transparent;}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px);}
+.hero-scroll{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
+  font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--cocoa);
+  opacity:0;animation:riseIn 1.2s ease 1.6s forwards;
+}
+.hero-scroll::after{
+  content:'';display:block;width:1px;height:44px;margin:12px auto 0;
+  background:linear-gradient(to bottom, var(--orange), transparent);
+  animation:scrollDrip 2.2s ease-in-out infinite;
+}
+@keyframes scrollDrip{0%{transform:scaleY(0);transform-origin:top;}55%{transform:scaleY(1);transform-origin:top;}56%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+.media-note{
+  position:absolute;top:96px;right:20px;z-index:3;
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cocoa);border:1px dashed var(--gold);
+  padding:8px 14px;background:rgba(253,248,240,.7);border-radius:2px;
+}
+
+/* ---------- MARQUEE ---------- */
+.marquee{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:20px 0;overflow:hidden;background:var(--champagne);white-space:nowrap;
+}
+.marquee-track{display:inline-block;animation:marquee 30s linear infinite;}
+.marquee span{
+  font-family:var(--display);font-style:italic;font-size:1.1rem;
+  color:var(--cocoa);letter-spacing:.14em;margin:0 22px;
+}
+.marquee em{font-style:normal;color:var(--orange);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:clamp(80px,12vh,140px) clamp(20px,6vw,80px);position:relative;}
+.section-eyebrow{
+  font-size:.68rem;letter-spacing:.46em;text-transform:uppercase;
+  color:var(--orange);font-weight:600;margin-bottom:20px;text-align:center;
+}
+.section-title{
+  font-family:var(--display);font-weight:600;text-align:center;
+  font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.05;color:var(--espresso);
+  text-transform:uppercase;letter-spacing:.03em;margin-bottom:16px;
+}
+.section-title em{font-style:italic;font-weight:500;color:var(--orange);text-transform:none;letter-spacing:0;}
+.section-sub{
+  text-align:center;max-width:620px;margin:0 auto 70px;color:var(--cocoa);
+  font-size:1rem;font-weight:300;
+}
+
+/* ---------- ROAD TO MEMPHIS (signature) ---------- */
+.road{background:linear-gradient(to bottom, var(--cream), var(--champagne) 55%, var(--cream));}
+.road-map{max-width:900px;margin:0 auto;position:relative;padding-left:clamp(28px,6vw,64px);}
+.road-line{
+  position:absolute;left:clamp(10px,3vw,32px);top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom, transparent, var(--coral) 12%, var(--orange) 88%, transparent);
+}
+.road-line::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);
+  background:repeating-linear-gradient(to bottom, var(--cream) 0 10px, transparent 10px 22px);
+  opacity:.7;
+}
+.road-stop{
+  display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  padding:26px 0;border-bottom:1px solid var(--line);
+  position:relative;
+  opacity:0;transform:translateX(-24px);transition:all .8s cubic-bezier(.22,1,.36,1);
+}
+.road-stop.visible{opacity:1;transform:translateX(0);}
+.road-stop::before{
+  content:'';position:absolute;left:calc(-1 * clamp(18px,3vw,32px) - 4px);top:50%;
+  width:10px;height:10px;border-radius:50%;transform:translateY(-50%);
+  background:var(--cream);border:2px solid var(--orange);
+  box-shadow:0 0 0 0 rgba(232,115,12,.4);transition:box-shadow .6s;
+}
+.road-stop.visible::before{box-shadow:0 0 14px 2px rgba(232,115,12,.35);}
+.road-city{
+  font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.4rem);
+  font-weight:600;color:var(--espresso);text-transform:uppercase;letter-spacing:.04em;
+}
+.road-city small{
+  display:block;font-family:var(--body);font-size:.66rem;font-weight:500;
+  letter-spacing:.3em;color:var(--cocoa);margin-top:4px;text-transform:uppercase;
+}
+.road-miles{
+  font-family:var(--display);font-style:italic;font-size:clamp(1.1rem,2.6vw,1.7rem);
+  color:var(--orange);white-space:nowrap;
+}
+.road-stop.destination{border-bottom:none;padding-top:44px;}
+.road-stop.destination::before{
+  width:16px;height:16px;background:var(--orange);border-color:var(--orange);
+  box-shadow:0 0 24px 5px rgba(232,115,12,.45);
+}
+.road-stop.destination .road-city{color:var(--orange);font-size:clamp(2rem,5vw,3.4rem);}
+.road-stop.destination .road-miles{color:var(--cocoa);}
+.road-note{
+  text-align:center;margin-top:56px;color:var(--cocoa);
+  font-style:italic;font-family:var(--display);font-size:1.15rem;
+}
+
+/* ---------- LINEUP ---------- */
+.lineup{background:var(--cream);}
+.lineup-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);
+  max-width:1200px;margin:0 auto;
+}
+.event{
+  background:var(--cream);padding:44px 30px 40px;position:relative;overflow:hidden;
+  opacity:0;transform:translateY(24px);
+}
+.event.visible{opacity:1;transform:translateY(0);transition:all .8s cubic-bezier(.22,1,.36,1), background .4s ease;}
+.event:hover{background:var(--champagne);}
+.event::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(to right, var(--coral), var(--orange));
+  transform:scaleX(0);transform-origin:left;transition:transform .45s ease;
+}
+.event:hover::after{transform:scaleX(1);}
+.event-day{
+  font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--orange);font-weight:700;margin-bottom:18px;
+}
+.event-name{
+  font-family:var(--display);font-size:1.7rem;font-weight:600;line-height:1.12;
+  color:var(--espresso);margin-bottom:8px;min-height:3.9rem;
+}
+.event-name em{font-style:italic;font-weight:500;color:var(--gold);}
+.event-time{
+  font-size:.78rem;letter-spacing:.2em;color:var(--cocoa);text-transform:uppercase;font-weight:500;
+}
+.event-desc{margin-top:16px;font-size:.88rem;color:var(--cocoa);line-height:1.65;}
+
+/* ---------- EXPERIENCE STRIP ---------- */
+.experience{
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 120%, rgba(242,149,90,.28), transparent 65%),
+    var(--champagne);
+}
+.exp-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:44px;max-width:1050px;margin:0 auto;text-align:center;
+}
+.exp-item{opacity:0;transform:translateY(20px);transition:all .8s cubic-bezier(.22,1,.36,1);}
+.exp-item.visible{opacity:1;transform:translateY(0);}
+.exp-num{
+  font-family:var(--display);font-style:italic;font-size:2.6rem;color:var(--orange);
+  line-height:1;margin-bottom:12px;
+}
+.exp-label{
+  font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--espresso);font-weight:600;
+}
+.exp-detail{font-size:.84rem;color:var(--cocoa);margin-top:10px;}
+
+/* ---------- GALLERY ---------- */
+.gallery{background:var(--cream);}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:14px;
+  max-width:1200px;margin:0 auto;
+}
+.g-item{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:3px;
+  background:
+    radial-gradient(ellipse at 30% 80%, rgba(242,149,90,.28), transparent 60%),
+    radial-gradient(ellipse at 75% 20%, rgba(201,138,45,.18), transparent 55%),
+    var(--champagne);
+  display:flex;align-items:center;justify-content:center;
+  min-height:220px;
+  opacity:0;transform:scale(.97);transition:all .8s cubic-bezier(.22,1,.36,1);
+}
+.g-item.visible{opacity:1;transform:scale(1);}
+.g-item span{
+  font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--cocoa);border:1px dashed var(--gold);
+  padding:10px 16px;text-align:center;line-height:1.8;font-weight:500;
+}
+.g-photo{padding:0;}
+.g-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.g-video{grid-column:span 7;min-height:340px;padding:0;}
+.g-video iframe{width:100%;height:100%;border:0;min-height:340px;}
+.g-2{grid-column:span 5;min-height:340px;}
+.g-3{grid-column:span 4;}
+.g-4{grid-column:span 4;}
+.g-5{grid-column:span 4;}
+@media(max-width:760px){
+  .g-video,.g-2,.g-3,.g-4,.g-5{grid-column:span 12;min-height:240px;}
+}
+
+/* ---------- FINAL CTA ---------- */
+.cta-final{
+  text-align:center;
+  background:
+    radial-gradient(ellipse 90% 75% at 50% 118%, rgba(232,115,12,.3), transparent 66%),
+    radial-gradient(ellipse 60% 40% at 50% 108%, rgba(255,214,150,.55), transparent 75%),
+    linear-gradient(to bottom, var(--cream), var(--blush));
+  border-top:1px solid var(--line);
+}
+.cta-final .section-title{margin-bottom:22px;}
+.cta-rules{
+  display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:54px;
+}
+.cta-rules span{
+  font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cocoa);font-weight:500;
+}
+.cta-rules span::before{content:'— ';color:var(--orange);}
+
+/* ---------- FOOTER ---------- */
+footer{
+  padding:50px clamp(20px,6vw,80px);border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  background:var(--champagne);
+}
+.foot-brand{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;font-size:.95rem;color:var(--espresso);font-weight:600;}
+.foot-social{display:flex;gap:26px;}
+.foot-social a{color:var(--cocoa);text-decoration:none;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;transition:color .3s;}
+.foot-social a:hover{color:var(--orange);}
+.foot-credit{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cocoa);}
+.foot-credit a{color:var(--orange);text-decoration:none;}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  .hero-eyebrow,.hero h1,.hero-script,.hero-date,.hero-ctas,.hero-scroll{opacity:1;}
+  .road-stop,.event,.exp-item,.g-item{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="#top">Mimosa <span>Festival</span></a>
+  <ul class="nav-links">
+    <li><a href="#road">The Road</a></li>
+    <li><a href="#lineup">The Weekend</a></li>
+    <li><a href="#gallery">The Vibes</a></li>
+    <li><a class="nav-cta" href="#tickets">Buy Tickets</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="assets/hero-pour.mp4" type="video/mp4">
+  </video>
+  <div class="hero-atmo"></div>
+  <div class="hero-sun"></div>
+  <div class="hero-shimmer"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Labor Day Weekend · Downtown Memphis</p>
+    <h1>Mimosa Festival
+      <span class="thin">Memphis</span>
+    </h1>
+    <p class="hero-script">where the vibes meet the sunset</p>
+    <p class="hero-date"><strong>September 4–7, 2026</strong> &nbsp;·&nbsp; Four Days · Five Events · One City</p>
+    <div class="hero-ctas">
+      <a class="btn btn-solid" href="#tickets">Get Your Tickets</a>
+      <a class="btn btn-ghost" href="#lineup">See the Weekend</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Good Music <em>·</em> Good People <em>·</em> Good Food <em>·</em> Great Vibes <em>·</em> Unforgettable Memories <em>·</em> #MimosaMePlease <em>·</em> Wear Your Best Orange <em>·</em></span><span>Good Music <em>·</em> Good People <em>·</em> Good Food <em>·</em> Great Vibes <em>·</em> Unforgettable Memories <em>·</em> #MimosaMePlease <em>·</em> Wear Your Best Orange <em>·</em></span>
+  </div>
+</div>
+
+<!-- ================= ROAD TO MEMPHIS ================= -->
+<section class="road" id="road">
+  <p class="section-eyebrow">Every Highway Leads Here</p>
+  <h2 class="section-title">The Road to <em>Memphis</em></h2>
+  <p class="section-sub">They're loading up from every direction — Jackson, St. Louis, Little Rock, Nashville, Atlanta. One weekend. One city. Worth every mile.</p>
+  <div class="road-map">
+    <div class="road-line" aria-hidden="true"></div>
+    <div class="road-stop">
+      <div class="road-city">Jackson<small>Mississippi</small></div>
+      <div class="road-miles">210 miles north</div>
+    </div>
+    <div class="road-stop">
+      <div class="road-city">St. Louis<small>Missouri</small></div>
+      <div class="road-miles">285 miles south</div>
+    </div>
+    <div class="road-stop">
+      <div class="road-city">Little Rock<small>Arkansas</small></div>
+      <div class="road-miles">135 miles east</div>
+    </div>
+    <div class="road-stop">
+      <div class="road-city">Nashville<small>Tennessee</small></div>
+      <div class="road-miles">210 miles west</div>
+    </div>
+    <div class="road-stop">
+      <div class="road-city">Atlanta<small>Georgia</small></div>
+      <div class="road-miles">385 miles northwest</div>
+    </div>
+    <div class="road-stop destination">
+      <div class="road-city">Memphis<small>Where it all comes together</small></div>
+      <div class="road-miles">Mile Zero</div>
+    </div>
+  </div>
+  <p class="road-note">Book the room. Gas the car. Bring your crew.</p>
+</section>
+
+<!-- ================= LINEUP ================= -->
+<section class="lineup" id="lineup">
+  <p class="section-eyebrow">Four Days · Five Events · One Unforgettable Experience</p>
+  <h2 class="section-title">The <em>Weekend</em></h2>
+  <p class="section-sub">Memphis, are you ready? From the Friday fashion show to the Monday recovery brunch — this is the full Labor Day experience.</p>
+  <div class="lineup-grid">
+    <article class="event">
+      <p class="event-day">Friday · Sept 4</p>
+      <h3 class="event-name">Welcome to Memphis <em>Party &amp; Fashion Show</em></h3>
+      <p class="event-time">7 PM — 11 PM</p>
+      <p class="event-desc">The weekend opens in style. Rooftop energy, runway looks, and the first toast of four unforgettable days.</p>
+    </article>
+    <article class="event">
+      <p class="event-day">Saturday · Sept 5</p>
+      <h3 class="event-name">Sunset Southern Soul <em>&amp; R&amp;B Picnic</em></h3>
+      <p class="event-time">6 PM — 10 PM</p>
+      <p class="event-desc">Lawn chairs, blankets, and your crew. Live soul and R&amp;B under the Memphis sunset — the grown-folks experience.</p>
+    </article>
+    <article class="event">
+      <p class="event-day">Sunday · Sept 6</p>
+      <h3 class="event-name">Mimosa Festival <em>Memphis</em></h3>
+      <p class="event-time">11 AM — 5 PM</p>
+      <p class="event-desc">The main event. Top DJs, live music, amazing food and drinks, thousands of guests — wear your best shades of orange.</p>
+    </article>
+    <article class="event">
+      <p class="event-day">Sunday · Sept 6</p>
+      <h3 class="event-name">R&amp;B Block Party <em>After Party</em></h3>
+      <p class="event-time">4 PM — 10 PM</p>
+      <p class="event-desc">The festival spills into the streets. Block party energy until the Memphis lights take over.</p>
+    </article>
+    <article class="event">
+      <p class="event-day">Monday · Sept 7</p>
+      <h3 class="event-name">Recovery <em>Brunch</em></h3>
+      <p class="event-time">12 PM — 6 PM</p>
+      <p class="event-desc">One last pour before the drive home. Bottomless vibes, good food, and the weekend's best stories.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="experience">
+  <p class="section-eyebrow">One Weekend · Everything Memphis</p>
+  <h2 class="section-title">The <em>Experience</em></h2>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-num">4</div>
+      <div class="exp-label">Days</div>
+      <p class="exp-detail">Friday night through Monday brunch</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">5</div>
+      <div class="exp-label">Events</div>
+      <p class="exp-detail">Fashion show, picnic, festival, block party, brunch</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">1000s</div>
+      <div class="exp-label">Of Guests</div>
+      <p class="exp-detail">Road-tripping in from five states</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-num">1</div>
+      <div class="exp-label">City</div>
+      <p class="exp-detail">Downtown Memphis, Tennessee</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <p class="section-eyebrow">Shades of Orange</p>
+  <h2 class="section-title">The <em>Vibes</em></h2>
+  <p class="section-sub">Last year set the bar. This year raises it.</p>
+  <div class="gallery-grid">
+    <div class="g-item g-video">
+      <iframe src="https://www.youtube.com/embed/IOT2vNSn7ko" title="Mimosa Festival Memphis recap" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="g-item g-2 g-photo"><img src="assets/memphis-sign.jpg" alt="The MEMPHIS sign in front of the downtown skyline" loading="lazy"></div>
+    <div class="g-item g-3"><span>VIP section photo</span></div>
+    <div class="g-item g-4"><span>Stage / performer photo</span></div>
+    <div class="g-item g-5"><span>Crowd in orange photo</span></div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="cta-final" id="tickets">
+  <p class="section-eyebrow">Tickets · Tables · Bundles — On Sale Now</p>
+  <h2 class="section-title">Meet Us in <em>Memphis</em></h2>
+  <p class="section-sub" style="margin-bottom:40px;">Labor Day Weekend only comes once a year. Lock in your spot before the tables are gone.</p>
+  <a class="btn btn-solid" href="https://mimosafestivalweekend.com/buy-tickets/">Buy Tickets Now</a>
+  <div class="cta-rules">
+    <span>Downtown Memphis, TN</span>
+    <span>Must be 21+ with valid state I.D.</span>
+    <span>Rain date: September 13</span>
+    <span>No refunds</span>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-brand">Mimosa Festival · Memphis</div>
+  <div class="foot-social">
+    <a href="https://www.instagram.com/mimosafestival_memphis">Instagram</a>
+    <a href="https://www.facebook.com/mimosafestmemphis">Facebook</a>
+    <a href="mailto:info@mimosafestivalmemphis.com">Email</a>
+  </div>
+  <div class="foot-credit">Demo by <a href="https://bit.ly/RainMgmt">Rain Management Solutions</a> · Cinematic Brand Experiences</div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = (e.target.dataset.stagger || 0) + 'ms';
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.18});
+
+document.querySelectorAll('.road-stop, .event, .exp-item, .g-item').forEach((el, i) => {
+  el.dataset.stagger = (i % 6) * 90;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
